@@ -1,6 +1,8 @@
 class AccessRequest < ApplicationRecord
   STATUSES = %w[pending approved rejected]
 
-  validates :name, :email, presence: true
+  belongs_to :user
+  belongs_to :admin, class_name: "User", optional: true
+
   validates :status, inclusion: { in: STATUSES }
 end
